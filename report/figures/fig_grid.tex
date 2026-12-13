@@ -1,0 +1,69 @@
+% Рисунок — разностная сетка в прямоугольнике Pi и шаблон «крест»
+\begin{tikzpicture}[>={Stealth[length=2.4mm]}, line cap=round, line join=round,
+  x=1cm, y=1cm]
+  \def\dr{1.1}
+  \def\dz{0.78}
+  \pgfmathsetmacro{\A}{5*\dr}
+  \pgfmathsetmacro{\H}{10*\dz}
+  \pgfmathsetmacro{\C}{4*\dz}
+
+  % линии сетки
+  \foreach \i in {0,...,5} \draw[gray!55, thin] (\i*\dr,0) -- (\i*\dr,\H);
+  \foreach \j in {0,...,10} \draw[gray!55, thin] (0,\j*\dz) -- (\A,\j*\dz);
+
+  % граница области
+  \draw[very thick] (0,0) -- (\A,0);
+  \draw[very thick] (0,\H) -- (\A,\H);
+  \draw[very thick] (\A,0) -- (\A,\H);
+  \draw[dash dot, thick] (0,0) -- (0,\H);
+
+  % узлы: неизвестные — белые, известные на стенке — чёрные
+  \foreach \i in {0,...,4}
+    \foreach \j in {0,...,10}
+      \draw[fill=white] (\i*\dr,\j*\dz) circle[radius=2.3pt];
+  \foreach \j in {0,...,10}
+    \fill (\A,\j*\dz) circle[radius=2.6pt];
+  % узел скачка
+  \draw[fill=gray!60] (\A,\C) circle[radius=3.3pt];
+
+  % фиктивные узлы за торцами
+  \foreach \i in {0,...,4} {
+    \draw[densely dotted] (\i*\dr,0) -- (\i*\dr,-\dz);
+    \draw[densely dotted, fill=white] (\i*\dr-0.07,-\dz-0.07) rectangle
+      (\i*\dr+0.07,-\dz+0.07);
+  }
+  \node[left] at (0,-\dz) {$z_{-1}$};
+
+  % шаблон «крест» во внутреннем узле (i, j)
+  \pgfmathsetmacro{\x}{2*\dr}
+  \pgfmathsetmacro{\y}{7*\dz}
+  \draw[line width=1.4pt] (\x-\dr,\y) -- (\x+\dr,\y);
+  \draw[line width=1.4pt] (\x,\y-\dz) -- (\x,\y+\dz);
+  \foreach \p in {(\x-\dr,\y),(\x+\dr,\y),(\x,\y-\dz),(\x,\y+\dz)}
+    \draw[fill=white, line width=1pt] \p circle[radius=3pt];
+  \fill (\x,\y) circle[radius=3pt];
+  \node[above left=-1pt] at (\x,\y) {\small $P$};
+  \node[above=2pt] at (\x+\dr,\y) {\small $E$};
+  \node[above=2pt] at (\x-\dr,\y) {\small $W$};
+  \node[right=2pt] at (\x,\y+\dz) {\small $N$};
+  \node[right=2pt] at (\x,\y-\dz) {\small $S$};
+
+  % оси и подписи
+  \draw[->] (0,\H) -- (0,\H+0.9) node[left] {$z$};
+  \draw[->] (\A,0) -- (\A+1.3,0) node[below] {$r$};
+  \node[below left=-1pt] at (0,0) {$O$};
+  \foreach \i/\t in {0/r_0{=}0, 1/r_1, 2/r_i, 5/r_I{=}a}
+    \node[below=7pt] at (\i*\dr,-\dz) {$\t$};
+  \node[left=3pt] at (0,\H) {$z_J{=}h$};
+  \node[left=3pt] at (0,\C) {$z_{j_c}{=}c$};
+  \node[left=3pt] at (0,\dz) {$z_1$};
+
+  % шаги
+  \draw[<->, thin] (3*\dr,\H+0.35) -- node[above] {$\Delta r$} (4*\dr,\H+0.35);
+  \draw[<->, thin] (\A+0.45,8*\dz) -- node[right] {$\Delta z$} (\A+0.45,9*\dz);
+
+  % граничные значения
+  \node[right=4pt] at (\A, 0.5*\C) {$T_{Ij}=0$};
+  \node[right=4pt] at (\A, \C) {$T_{Ij_c}=T_0/2$};
+  \node[right=4pt] at (\A, 0.5*\C+0.5*\H) {$T_{Ij}=T_0$};
+\end{tikzpicture}
